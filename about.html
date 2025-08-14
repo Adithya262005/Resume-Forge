@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #3368d1, #ad4e4e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .about-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.5s ease-out;
+            color: #fff;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .about-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .about-content p {
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: rgba(0, 255, 136, 0.1);
+        }
+        
+        .back-link a:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="about-container">
+        <div class="about-header">
+            <h1>About Us</h1>
+        </div>
+        <div class="about-content">
+            <p>Welcome to our platform! We are committed to providing top-notch services to help you achieve your goals. Our mission is to empower users with intuitive tools and seamless experiences, ensuring that your journey with us is both productive
+                and enjoyable.</p>
+            <p>At Resume Forge, we believe your first impression starts with your resume. Our mission is to empower job seekers by transforming their skills, experiences, and aspirations into professionally crafted resumes that stand out. Whether you're
+                a recent graduate, a seasoned professional, or making a career pivot, Resume Forge offers intuitive tools, customizable templates, and expert guidance to help you forge a resume that speaks volumes. With a user-friendly interface, real-time
+                editing, and industry-specific templates, creating a job-winning resume has never been easier. Elevate your career journey with Resume Forge — where your future takes shape.
+        </div>
+        <div class="back-link">
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Flex Cards</title>
+
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Global Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background: linear-gradient(135deg, #3368d1, #ad4e4e);
+            background-color: #eeeeea;
+        }
+
+        /* Glassmorphic Header */
+        .glass {
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            color: #fff;
+            font-family: 'Poppins', Arial, sans-serif;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass h1 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 2rem;
+        }
+
+        /* Wrapper for Centering Content */
+        .wrapper {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Container for Cards */
+        .container {
+            height: 400px;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: start;
+        }
+
+        /* Card Styling */
+        .card {
+            width: 80px;
+            border-radius: .75rem;
+            background-size: cover;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 2rem;
+            margin: 0 10px;
+            display: flex;
+            align-items: flex-end;
+            transition: .6s cubic-bezier(.28, -0.03, 0, .99);
+            box-shadow: 0px 10px 30px -5px rgba(0, 0, 0, 0.8);
+        }
+
+        .card>.row {
+            color: white;
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+        .card>.row>.icon {
+            background: #223;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px;
+        }
+
+        .card>.row>.description {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+            height: 80px;
+            width: 520px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition-delay: .3s;
+            transition: all .3s ease;
+        }
+
+        .description p {
+            color: #b0b0ba;
+            padding-top: 5px;
+        }
+
+        .description h4 {
+            text-transform: uppercase;
+        }
+
+        /* Radio Input Hidden */
+        input {
+            display: none;
+        }
+
+        /* Card Expand on Select */
+        input:checked+label {
+            width: 600px;
+        }
+
+        input:checked+label .description {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* Background Images for Cards */
+        .card[for="c1"] {
+            background-image: url('https://img.freepik.com/premium-psd/clean-modern-resume-cv-template_237398-297.jpg');
+        }
+
+        .card[for="c2"] {
+            background-image: url('https://img.freepik.com/free-psd/clean-modern-resume-portfolio-cv-template_120329-3605.jpg');
+        }
+
+        .card[for="c3"] {
+            background-image: url('https://img.freepik.com/premium-vector/professional-modern-resume-template-design_78815-408.jpg');
+        }
+
+        .card[for="c4"] {
+            background-image: url('https://img.freepik.com/premium-vector/colorful-resume-template_23-2147818924.jpg');
+        }
+
+        .card[for="c5"] {
+            background-image: url('https://img.freepik.com/free-psd/clean-modern-resume-cv-template_237398-315.jpg');
+        }
+
+        .card[for="c6"] {
+            background-image: url('https://img.freepik.com/free-psd/clean-modern-resume-cv-template_237398-291.jpg');
+        }
+
+        .card[for="c7"] {
+            background-image: url('https://img.freepik.com/free-psd/professional-modern-minimal-resume-cv-template_501970-151.jpg');
+        }
+
+        .card[for="c8"] {
+            background-image: url('https://img.freepik.com/free-psd/clean-resume-cv-design-template_237398-201.jpg');
+        }
+
+        .card[for="c9"] {
+            background-image: url('https://img.freepik.com/premium-vector/professional-modern-resume-template-design_78815-408.jpg');
+        }
+
+        .card[for="c10"] {
+            background-image: url('https://img.freepik.com/free-vector/modern-curriculum-vitae-template_23-2148701200.jpg');
+        }
+
+        /* Back Link Styling */
+        .back-link {
+            text-align: center;
+            
+        }
+        
+        .back-link a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: rgba(0, 255, 136, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .back-link a:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Glassmorphic Header -->
+    <div class="glass">
+        <br>
+        <h1>OUR PREMIUM TEMPLATES</h1>
+    </div>
+    <div class="glass">
+      <br>
+      <h3>"Unlock endless possibilities with our stunning templates, designed to make your ideas shine effortlessly!"</h3>
+  </div>
+
+    <!-- Cards Wrapper -->
+    <div class="wrapper">
+        <div class="container">
+            <input type="radio" name="slide" id="c1" checked>
+            <label for="c1" class="card">
+                <div class="row">
+                    <div class="icon">1</div>
+                    <div class="description">
+                        <h4>Winter</h4>
+                        <p>Winter has so much to offer - creative activities</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c2">
+            <label for="c2" class="card">
+                <div class="row">
+                    <div class="icon">2</div>
+                    <div class="description">
+                        <h4>Digital Technology</h4>
+                        <p>Gets better every day - stay tuned</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c3">
+            <label for="c3" class="card">
+                <div class="row">
+                    <div class="icon">3</div>
+                    <div class="description">
+                        <h4>Globalization</h4>
+                        <p>Help people all over the world</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c4">
+            <label for="c4" class="card">
+                <div class="row">
+                    <div class="icon">4</div>
+                    <div class="description">
+                        <h4>Winter</h4>
+                        <p>Winter has so much to offer - creative activities</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c5">
+            <label for="c5" class="card">
+                <div class="row">
+                    <div class="icon">5</div>
+                    <div class="description">
+                        <h4>Creativity</h4>
+                        <p>Let your ideas bloom</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c6">
+            <label for="c6" class="card">
+                <div class="row">
+                    <div class="icon">6</div>
+                    <div class="description">
+                        <h4>Innovation</h4>
+                        <p>Shaping the future</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c7">
+            <label for="c7" class="card">
+                <div class="row">
+                    <div class="icon">7</div>
+                    <div class="description">
+                        <h4>Technology</h4>
+                        <p>Pushing boundaries every day</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c8">
+            <label for="c8" class="card">
+                <div class="row">
+                    <div class="icon">8</div>
+                    <div class="description">
+                        <h4>Design</h4>
+                        <p>Aesthetics meet function</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c9">
+            <label for="c9" class="card">
+                <div class="row">
+                    <div class="icon">9</div>
+                    <div class="description">
+                        <h4>Adventure</h4>
+                        <p>Explore beyond limits</p>
+                    </div>
+                </div>
+            </label>
+
+            <input type="radio" name="slide" id="c10">
+            <label for="c10" class="card">
+                <div class="row">
+                    <div class="icon">10</div>
+                    <div class="description">
+                        <h4>Growth</h4>
+                        <p>Unlock your potential</p>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </div>
+    <!-- Back to Home Link -->
+    <div class="back-link">
+        <a href="index.html">Back to Home</a>
+    </div>
+
+</body>
+
+</html>
